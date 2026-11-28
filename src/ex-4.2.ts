@@ -1,8 +1,19 @@
+// function processData(data: unknown): string {
+//   if (typeof data === "string") {
+//     return data.toUpperCase();
+//   } else {
+//     return "Not a string";
+//   }
+// }
+
 function processData(data: unknown): string {
-  return data.toUpperCase();
+  return (typeof data === "string")
+    ? data.toUpperCase()
+    : "Not a string";
 }
 
 console.log(processData("hello")); // ควรได้ "HELLO"
 console.log(processData(123)); // ควรได้ "Not a string"
 
 // Error ที่เจอคือ
+// บรรทัดที่ 6 123 เป็น number และมีการกำหนดให้ return function -> string จึงต้องเพิ่มเงื่อนเข้าไป
